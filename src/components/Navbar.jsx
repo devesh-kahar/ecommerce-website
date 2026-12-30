@@ -22,7 +22,7 @@ export default function Navbar() {
         <div className="navbar-auth">
           {!user ? (
             <div className="navbar-auth-links">
-              <Link to="/auth" className="btn btn-secondary">
+              <Link to="/auth?mode=login" className="btn btn-secondary">
                 Login
               </Link>
               <Link to="/auth" className="btn btn-primary">
