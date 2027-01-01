@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 export default function Checkout() {
@@ -6,9 +8,26 @@ export default function Checkout() {
   const cartItems = getCartItemsWithProducts();
   const total = getCartTotal();
 
+  const [orderPlaced, setOrderPlaced] = useState(false);
+
   function placeOrder() {
-    alert("Successfull Order!");
     clearCart();
+    setOrderPlaced(true);
+  }
+
+  if (orderPlaced || cartItems.length === 0) {
+    return (
+      <div className="page">
+        <div className="container empty-state">
+          <h1 className="page-title">
+            {orderPlaced ? "Order placed successfully!" : "Your cart is empty!"}
+          </h1>
+          <Link to="/" className="btn btn-primary">
+            {orderPlaced ? "Continue shopping" : "Browse products"}
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   return (
