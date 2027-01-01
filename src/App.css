@@ -526,3 +526,13 @@ body {
     align-items: flex-start;
   }
 }
+
+/*Added during fix*/
+.empty-state { 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60vh;
+}
